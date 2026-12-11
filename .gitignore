@@ -1,0 +1,18 @@
+# macOS Finder & Spotlight
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Jekyll / GitHub Pages local build artifacts
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
