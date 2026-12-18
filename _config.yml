@@ -1,6 +1,6 @@
 theme: jekyll-theme-cayman
-title: JS8Call-Mobile
-description: Amateur radio weak-signal digital mode client for iPadOS and Mac
+title: JS8 Digital Suite
+description: Official native Swift replacement for JS8Call on Mac. Only available on the Apple App Store
 include:
   - LICENSE.md
 exclude:
