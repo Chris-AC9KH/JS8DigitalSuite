@@ -1,20 +1,28 @@
-# JS8 Digital Suite (v1.0.0)
+# JS8 Digital Suite (v1.2.0)
 
 **User and Quick-Start Guide:**
 
 **JS8 Digital Suite** is a full-featured, native macOS amateur radio weak-signal digital mode client built on the **JS8Core** engine as a modern replacement for desktop JS8Call. It allows licensed amateur radio operators to decode, compose, relay, and store-and-forward JS8 messages over a localhost or local network **TCI (Transceiver Control Interface)** connection or via direct CoreAudio sound interface coupling.
 
-* **Version:** 1.0.0
+* **Version:** 1.2.0
 * **Developer:** Chris Olson (AC9KH)
 * **License:** BSD 3-Clause (App) / MIT (JS8Core)
 * **Privacy Policy:** [View Privacy Policy](PRIVACY.html)
 * **Support & Bug Reports:** [GitHub Issues](https://github.com/Chris-AC9KH/JS8DigitalSuite/issues)
 
+### FAQ: Why does JS8 Digital Suite use TCI instead of direct serial CAT?
+
+**TCI (Transceiver Control Interface)** is the modern network protocol replacing legacy USB serial CAT cables and separate sound-card audio routing in amateur radio. Instead of each app managing its own serial port, baud rate, CI-V address, and audio device, TCI combines rig control (frequency, mode, and PTT) and bidirectional PCM audio into a single local wireless connection.
+
+- **Set it up once:** Connect your transceiver once—either natively on TCI-capable SDRs or through **[TCI Bridge](TCI_UserGuide.html)** for hundreds of Hamlib-supported Icom, Yaesu, Kenwood, and other rigs running on a Mac or headless Raspberry Pi.
+- **Share one radio across apps:** Legacy serial ports lock your transceiver to one program at a time. Over TCI, JS8 Digital Suite, JS8Call-Mobile on iPadOS, and compatible loggers can connect to the same radio at the same time with isolated TX ownership.
+- **No cable clutter or virtual audio plumbing on clients:** Any Mac or iPad on your shack Wi-Fi or LAN can operate the radio without serial drivers or virtual audio cables on the client device. *(Direct CoreAudio sound interface coupling remains available when you only need local audio.)*
+
 ---
 
 ## Features
 
-* **TCI Network Integration:** Connects directly over localhost or Wi-Fi/LAN to any TCI-compatible SDR server or client—including native TCI platforms (such as **ExpertSDR3**, **Thetis**, **SunSDR**, **AetherSDR**, **Quisk**, **OpenX6X00**, and **TCIBridge**) as well as Marcus Roskosch's (DL8MRE) **Common-Radio** apps for macOS—providing real-time VFO tuning, band preset switching, audio streaming, and PTT keying across a wide range of transceivers.
+* **TCI Network Integration:** Connects directly over localhost or Wi-Fi/LAN to any TCI-compatible SDR server or client—including native TCI platforms (such as **ExpertSDR3**, **Thetis**, **SunSDR**, **AetherSDR**, **Quisk**, **OpenX6X00**, and **TCI Bridge**) as well as Marcus Roskosch's (DL8MRE) **Common-Radio** apps for macOS—providing real-time VFO tuning, band preset switching, audio streaming, and PTT keying across a wide range of transceivers.
 
 ### Supported TCI Servers, Clients & Radios
 
@@ -24,7 +32,7 @@
 | **Thetis** | Windows | Apache Labs ANAN series (OpenHPSDR protocol radios) and Hermes-Lite 2 |
 | **AetherSDR** | macOS, Linux | FlexRadio FLEX-6000 and FLEX-8000 Signature Series |
 | **Quisk** *(N2ADR)* | macOS, Windows, Linux | Hermes-Lite 2, HiQSDR, Odyssey, SoftRock, SDR-IQ, Perseus, and SoapySDR hardware |
-| **TCIBridge** *(AC9KH)* | macOS, Linux | Supports over 240 radios and more than 200 overall across hardware transceivers, receivers, SDRs, and virtual rig interfaces |
+| **TCI Bridge** *(AC9KH)* | macOS, Linux | Supports over 240 radios and more than 200 overall across hardware transceivers, receivers, SDRs, and virtual rig interfaces |
 | **SmartSDR for Mac** *(DL8MRE)* | macOS | FlexRadio FLEX-6000, FLEX-8000, and Aurora Series (local or SmartLink) |
 | **SDR-Control** *(DL8MRE)* | macOS | Icom IC-705, IC-7300, IC-7300 MK2, IC-7610, IC-7760, IC-9700, IC-R8600 |
 | **FT-Control** *(DL8MRE)* | macOS | Yaesu FTdx101D, FTdx101MP, FTdx10, FT-710 *(via Yaesu SCU-LAN10)* |
@@ -35,10 +43,10 @@
 ---
 
 * **Local Mac Audio Mode:** Decode and transmit JS8 signals using your Mac's CoreAudio sound devices or any class-compliant USB audio interface.
-* **Using Non-TCI Transceivers:** Any radio with analog or built-in USB audio I/O (such as the Xiegu G90, older HF transceivers, or field QRP rigs) can be used with JS8 Digital Suite in **Local Mac Audio Mode**. Simply connect a USB audio interface (such as a Digirig, SignaLink, or transceiver USB codec) to your Mac and enable **VOX** on your transceiver for PTT keying *(note: use Slow, Normal, or Fast modes with VOX, as VOX attack delay can clip leading symbols in JS8 40/60)*.
+* **Using Non-TCI Transceivers:** Any radio with analog or built-in USB audio I/O (such as the Xiegu G90, older HF transceivers, or field QRP rigs) can be used with JS8 Digital Suite in **Local Mac Audio Mode**. Simply connect a USB audio interface (such as a Digirig, SignaLink, or transceiver USB codec) to your Mac and enable **VOX** on your transceiver for PTT keying *(note: use Slow, Normal, or Fast modes with VOX, as VOX attack delay can clip leading symbols in JS8-80/JS8-160)*.
 * **Three-Pane Operating Layout:** Separates general **Band Activity** cards on the left from dedicated operating panes on the right—a compact **Heard Calls** table on top and conversation-style **Directed Messages** bubbles on the bottom—paired with a wide-band live audio spectrum waterfall.
 * **Click-to-Target QSOs & Command Helper:** Click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to lock onto that station for a multi-turn QSO, or right-click to open a categorized JS8 command helper menu.
-* **Multi-Frame Assembly & All 5 Speed Modes:** Automatically assembles multi-frame transmissions in place with UTC timestamps, audio offset (`Hz`), signal-to-noise ratio (`SNR`), clock sync offset (`Delta` in milliseconds), callsign, time since heard (`Age`), submode (`S`, `N`, `F`, `40`, `60`), and frame status indicators (`[incomplete]`, `[checksum failed]`). Supports transmitting and receiving in **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8 40 (6s)**, and **JS8 60 (4s)**, with an optional toggle in Preferences for **JS8 60 (4s)** decoding.
+* **Multi-Frame Assembly & All 5 Speed Modes (Slotted + Asynchronous):** Automatically assembles multi-frame JS8 transmissions in place with UTC timestamps, audio offset (`Hz`), signal-to-noise ratio (`SNR`), clock sync offset (`Delta` in milliseconds), callsign, time since heard (`Age`), submode (`S`, `N`, `F`, `80`, `160`), and frame status indicators (`[incomplete]`, `[checksum failed]`). Supports three UTC-slotted modes—**Slow (30s)**, **Normal (15s)**, and **Fast (10s)**—plus two asynchronous, time-agnostic Continuous-Phase 8-FSK modes: **JS8-80** (80 Hz wide, conversational mixed-case QSO mode) and **JS8-160** (160 Hz wide,at ~62–76 WPM primarily designed for transfer of standard ARRL/ICS-213 forms for EMCOMM work) both with dual-code RSID auto-detection and optional **ARQ**.
 * **Integrated Callsign Lookup, Apple Maps & Great-Circle Azimuth:** Double-click or right-click any station in your logs (or type a callsign into the **Callsign Lookup** card in the lower-left console) to query **QRZ** with automatic **HamQTH** fallback and in-memory caching. Automatically computes short-path distance (`mi` / `km`) and true-north antenna heading (`Azimuth` and cardinal direction) from your Maidenhead grid square (using QRZ/HamQTH grids, decoded JS8 traffic, or Apple geocoding), complete with an interactive mini-map preview that opens directly in **Apple Maps** when clicked.
 * **External Logger Sync via WSJT-X UDP (Port 2237):** Broadcasts live WSJT-X v2 binary UDP status packets to local Mac logging applications (such as **RUMlogNG** and **MacLoggerDX**) so active DX callsigns, grids, and frequencies populate automatically, plus a one-click **Log QSO** button on the Contact Card to write completed contacts straight into your external logbook.
 * **Store-and-Forward Inbox & JS8Call Migration:** Full support for storing messages in a local SQLite3 inbox, multi-hop relay routing (`>`), automatic `RETRIEVE MSG` notifications, and JS8 directed command auto-replies. Includes built-in **Backup / Import** tools to import existing message history directly from desktop **JS8Call** (`inbox.db3`, supporting both `inbox_v2` and `inbox_v1` schemas) or export self-contained `.sqlite3` backups for syncing with **JS8Call-Mobile** on iPad.
@@ -57,27 +65,27 @@
 2. Enter your **Station Callsign** (e.g., `AC9KH`) and **Grid Square** (4 or 6 characters, e.g., `EN45`).
 3. *(Optional)* Enter your **QRZ** and/or **HamQTH** username and password to enable callsign lookups, operator QTH resolution, and great-circle azimuth calculations in the Callsign Lookup card.
 4. *(Optional)* Enter a comma-separated list of **Group Callsigns** you want to monitor (e.g., `@EMCOMM, @ARES`).
-5. *(Optional)* Enable **Enable JS8 60 (4s) Decoding** if you plan to monitor or operate in JS8 60 mode *(off by default to reduce top-of-minute DSP load)*.
-6. *(Optional)* Keep **Broadcast WSJT-X UDP (Port 2237 for RUMlogNG)** enabled if you use an external Mac logging program on localhost port `2237`.
-7. Click **Done** to save. Your settings are stored locally on your Mac.
+5. *(Optional)* Keep **Broadcast WSJT-X UDP (Port 2237 for RUMlogNG)** enabled if you use an external Mac logging program on localhost port `2237`.
+6. Click **Done** to save. Your settings are stored locally on your Mac.
+
 
 ### 2. Choose Your Audio / Radio Connection
 JS8 Digital Suite supports two primary operating modes:
 
 * **Option A: TCI Network Connection (recommended)**
-  1. Open **Preferences and Settings** and enter your TCI server's **IP Address** (e.g., `127.0.0.1` for an SDR app running on the same Mac, or a LAN IP / `.local` hostname) and **Connection Port** (default **`40001`** for most TCI clients including DL8MRE Common-Radio apps, or `50001` on some ExpertSDR/Thetis/AetherSDR and TCIBridge setups).
+  1. Open **Preferences and Settings** and enter your TCI server's **IP Address** (e.g., `127.0.0.1` for an SDR app running on the same Mac, or a LAN IP / `.local` hostname) and **Connection Port** (default **`40001`** for most TCI clients including DL8MRE Common-Radio apps, or `50001` on some ExpertSDR/Thetis/AetherSDR and TCI Bridge setups).
   2. Ensure **Use Mac audio when TCI is disconnected** is turned off. Only enable this when operating via USB or analog audio without TCI.
   3. By default, live TCI receive audio plays through your Mac's default audio output so you can monitor band audio directly. To silence Mac speaker output during quiet monitoring sessions while keeping the TCI connection active, enable **Mute Mac audio when TCI is connected** in **Preferences and Settings**.
   4. On the main **Controls** panel, click **Connect TCI**. The status indicator will turn green (**Connected**) and your active VFO frequency will appear on the green LCD readout at the top.
 
-### Using TCIBridge (Companion App by Chris AC9KH)
-**[TCIBridge](https://github.com/Chris-AC9KH/TCIBridge)** is a free, open-source TCI Bridge developed by Chris AC9KH. It turns a Mac or Linux computer (such as a headless Raspberry Pi 4b/5 in your shack) into a **TCI 2.1** network server for over 240 Hamlib-supported transceivers using standard USB CAT and USB audio interfaces.
+### Using TCI Bridge (Companion App by Chris AC9KH)
+**[TCI Bridge](https://chris-ac9kh.github.io/JS8DigitalSuite/TCI_UserGuide.html)** is a free, open-source TCI Bridge developed by Chris AC9KH. It turns a Mac or Linux computer (such as a headless Raspberry Pi 4b/5 in your shack) into a **TCI 2.1** network server for over 240 Hamlib-supported transceivers using standard USB CAT and USB audio interfaces.
 
-1. **Install & Launch TCIBridge:**
-   * **macOS:** Download the prebuilt `.dmg` from [TCIBridge Releases](https://github.com/Chris-AC9KH/TCIBridge/releases/latest) and run it on your Mac.
-   * **Linux / Raspberry Pi (`arm64`):** Install the `.deb` package from [TCIBridge Releases](https://github.com/Chris-AC9KH/TCIBridge/releases/latest) (`sudo apt install ./tcibridge_*_arm64.deb`) to run TCIBridge automatically as a background `systemd` service on a Raspberry Pi 4b or Pi 5 TCI Server in your shack.
-2. **Configure Rig & Audio:** Open `http://localhost:58080` if running on your Mac, or `http://<server_IP_address>:58080` if running on a Raspberry Pi TCI server (or click **Configure the Companion TCIBridge Radio Connection** in JS8 Digital Suite's Preferences). Select your transceiver model, serial port, baud rate, PTT method, and USB audio device, then click **Save & Apply Settings**.
-3. **Connect from JS8 Digital Suite:** In **Preferences and Settings**, JS8 Digital Suite automatically discovers running TCIBridge servers on your network; select your discovered **TCI Bridge** server from the list (or enter `127.0.0.1` / the server IP with port **`50001`** manually), and click **Connect TCI** on the main interface. *(Note: Auto-discovery of TCI servers applies when using TCIBridge by Chris AC9KH.)*
+1. **Install & Launch TCI Bridge:**
+   * **macOS:** Download the prebuilt `.dmg` from [TCI Bridge Releases](https://github.com/Chris-AC9KH/JS8DigitalSuite/releases/tag/v1.2.0) and run it on your Mac.
+   * **Linux / Raspberry Pi (`arm64`):** Install the `.deb` package from [TCI Bridge Releases](https://github.com/Chris-AC9KH/JS8DigitalSuite/releases/tag/v1.2.0) (`sudo apt install ./tcibridge_*_arm64.deb`) to run TCI Bridge automatically as a background `systemd` service on a Raspberry Pi 4b or Pi 5 TCI Server in your shack.
+2. **Configure Rig & Audio:** Open `http://localhost:58080` if running on your Mac, or `http://<server_IP_address>:58080` if running on a Raspberry Pi TCI server (or click **Configure the Companion TCI Bridge Radio Connection** in JS8 Digital Suite's Preferences). Select your transceiver model, serial port, baud rate, PTT method, and USB audio device, then click **Save & Apply Settings**.
+3. **Connect from JS8 Digital Suite:** In **Preferences and Settings**, JS8 Digital Suite automatically discovers running TCI Bridge servers on your network; select your discovered **TCI Bridge** server from the list (or enter `127.0.0.1` / the server IP with port **`50001`** manually), and click **Connect TCI** on the main interface. *(Note: Auto-discovery of TCI servers applies when using TCI Bridge by Chris AC9KH.)*
 
 * **Option B: Local Mac / USB Audio Connection**
   1. Open **Preferences and Settings** and enable **Use Mac audio when TCI is disconnected**.
@@ -91,10 +99,14 @@ JS8 Digital Suite supports two primary operating modes:
 * **Frequency Readout & Band Selector:** Displays the active VFO frequency in `kHz` (e.g., `14,078 kHz`) on a high-contrast green-on-black LCD display. Click the frequency readout while connected to TCI to switch directly to standard JS8 dial frequencies across `160m` through `2m`.
 * **Inbox (`📥`):** Opens your stored message inbox. A red badge displays the count of unread messages addressed to your callsign. You can compose outbound store-and-forward messages, read received messages, import existing desktop JS8Call `inbox.db3` databases, and export `.sqlite3` backups.
 * **Connect TCI / Disconnect:** Opens or closes the network socket to your TCI server. A red **TX** badge appears next to the status indicator whenever the transmitter is keyed.
-* **TUNE:** Transmits a continuous carrier tone at your selected **Audio Offset** frequency so you can tune an antenna tuner or verify RF output. Click **TUNING...** again to stop *(requires active TCI connection; tune is disabled in Local Mac Audio mode)*.
-* **SEND HEARTBEAT:** Broadcasts an `@HB HEARTBEAT [GRID]` frame on a clear frequency automatically chosen inside the `500–950 Hz` heartbeat sub-band. *(Consistent with desktop JS8Call, Heartbeat transmissions and automatic HB ACKs are disabled when operating in **JS8 40** or **JS8 60** mode.)*
-* **TX Mode Speed:** Selects your outbound transmit submode: **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8 40 (6s)**, or **JS8 60 (4s)**. Incoming frames are decoded across `S`, `N`, `F`, and `40` by default, plus `60` when **Enable JS8 60 (4s) Decoding** is turned on in Preferences. Selecting **JS8 60 (4s)** TX while JS8 60 decoding is off displays a reminder banner over the waterfall.
-* **Audio Offset (500–3000 Hz):** Sets your transmit audio tone frequency in 10 Hz steps, indicated by the vertical marker on the waterfall. Your offset remains locked where you set it for all directed transmissions and replies; only `@HB` broadcasts and `HEARTBEAT ACK` responses use the `500–950 Hz` heartbeat sub-band. *(When transmitting in JS8 60, keep Audio Offset at or below `2700 Hz` so the ~240 Hz wide signal fits inside a standard 3.0 kHz SSB TX filter.)*
+* **TUNE:** Transmits a continuous carrier tone at your selected **Audio Offset** frequency so you can tune an antenna tuner or verify RF output. Click **TUNING...** again to stop.
+* **SEND HEARTBEAT:** Broadcasts an `@HB HEARTBEAT [GRID]` frame on a clear frequency automatically chosen inside the `500–950 Hz` heartbeat sub-band. *(Heartbeat transmissions and automatic HB ACKs are disabled when operating in asynchronous **JS8-80** or **JS8-160** modes.)*
+* **TX Mode Speed:** Selects your outbound transmit submode: **Slow (30s)**, **Normal (15s)**, **Fast (10s)**, **JS8-80**, or **JS8-160**.
+  * **Slotted Modes (`S`, `N`, `F`):** Monitor the entire `0–3000 Hz` passband simultaneously on UTC clock ticks (`30s`, `15s`, `10s`) for wide-band calling, heartbeats, and network discovery.
+  * **Asynchronous Modes (`80`, `160`):** Operate continuously on your selected **Audio Offset** (`±25 Hz` AFC window) with zero UTC clock sync required, full mixed-case ASCII support via lossless JSC compression, and automatic mode detection via 15-symbol RSID. When a station transmits a directed message or ARQ to your callsign in **JS8-80** or **JS8-160**, your receiver decodes it automatically and switches your **TX Mode Speed** to match so replies and ARQ ACKs stay synchronized. These modes are primarily designed for faster QSO (JS8-80) and EMCOMM operators transferring large files like ARRL Radiograms or ICS-213 forms (JS8-160).
+* **ARQ (Reliable Transfer):** Available in **JS8-80** (`64`-character blocks) and **JS8-160** (`128`-character blocks). Toggle **ARQ** in the composition bar before sending a directed message (`CALLSIGN TEXT`) to split longer traffic into verified, numbered blocks with automatic acknowledgments and retries for failed blocks.
+* **Audio Offset (500–3000 Hz):** Sets your transmit audio tone frequency in 10 Hz steps (and sets the active watch channel when operating in **JS8-80** or **JS8-160**), indicated by the vertical marker on the waterfall. Your offset remains locked where you set it for all directed transmissions and replies; only `@HB` broadcasts and `HEARTBEAT ACK` responses use the `500–950 Hz` heartbeat sub-band. *(When transmitting in **JS8-160**, keep Audio Offset at or below `2500 Hz` so the 160 Hz wide signal fits cleanly inside a standard 3.0 kHz SSB TX filter.)*
+
 * **NTP Time Sync:** JS8 Digital Suite automatically syncs JS8 frame timing with TCI to compensate for network latency or internal clock drift. The adjusted delta time is shown in the header bar alongside your callsign. If the badge turns orange, the delta time is outside `+/- 0.50` seconds and will normally self-correct after a few decodes. Click the delta time badge at any time to immediately force a resync against `https://apple.com` (falling back to your Mac's system clock if offline).
 * **Waterfall Controls:**
   * **Zero:** Adjusts the minimum signal floor (`dB`) to remove background noise from the waterfall.
@@ -149,8 +161,20 @@ The main log workspace is divided into three purpose-built panes:
 ### Click-to-Target & Command Helper
 1. **Lock a Target Station:** Single-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you click **`×`**, click the entry again, or select a different station.
 2. **Stage Callsign Lookup:** Double-click any incoming entry in the logs to populate the **Callsign Lookup** card in the lower-left console (then click the magnifying glass or press **Return** to query QRZ/HamQTH).
-3. **Right-Click Command Helper:** Right-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to stage the callsign in lookup or open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending.
+3. **Right-Click Command Helper:** Right-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to stage the callsign in lookup or open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending. Completed incoming traffic forms in **Directed Messages** also display **Relay Traffic Form…** at the top of this menu. *(Note: automated slotted directed queries are not used in JS8-80/160, but `MSG` and `MSG TO:` store silently into the Message Inbox in both plain and **ARQ** JS8-80/160 transfers.)*
 4. **Multi-Line Composition:** Type your message in the bottom bar and click **TX Send** (or press **Return**). The entry box expands vertically up to 5 lines as you type longer messages, and your station callsign prefix (`YOURCALL: `) is prepended automatically.
+
+---
+
+## EMCOMM Traffic Forms (ICS-213 & ARRL Radiogram)
+
+JS8 Digital Suite supports sending, receiving, printing, Preview viewing, and multi-hop relaying of fillable **ICS-213 General Message** and **ARRL Radiogram** PDF forms over **JS8-80** and **JS8-160** (with optional **ARQ** for verified block-by-block delivery).
+
+* **Compose a New Form:** Choose **File → New Traffic Form** from the macOS menu bar and pick **ICS-213 General Message** (`⌘⇧2`) or **ARRL Radiogram** (`⌘⇧R`).
+* **Edit & Navigate Fields:** Click any form box to edit it directly inside the sheet, and press **Tab** or **Shift+Tab** to cycle top-to-bottom and left-to-right across editable fields. Edits save automatically to the active form draft across sheet closes until you click **Clear Form**.
+* **Send, Print & Preview:** Switch **TX Mode Speed** to **JS8-80** or **JS8-160** (enable **ARQ** if verified delivery is needed), enter the destination callsign or `@GROUP` in **To:**, complete the boxes (leaving **Check** blank on an ARRL Radiogram fills in the word count automatically on send), and click **Send via JS8**. Dedicated **Open in Preview** and **Print** buttons sit in the sheet toolbar for direct macOS Preview export and printing.
+* **Incoming Forms in Preview:** Completed incoming `//ICS213:` and `//RGM:` messages open directly in macOS **Preview** using unique temporary filenames so consecutive messages never overwrite an open window. On incoming ARRL Radiograms, the receiving-station fields remain fillable and pre-fill your callsign in **AMATEUR STATION** when blank.
+* **Multi-Hop Relay & Persistence:** Right-click any completed incoming form in **Directed Messages** and choose **Relay Traffic Form…**. The form reopens in the sheet with all original fields intact, **To:** cleared for the next hop, and quick access to **Open in Preview** and **Print**. Because raw wire payloads are stored in the per-band SQLite log, received forms remain available to reopen or relay even after quitting and relaunching the app.
 
 ---
 
@@ -167,7 +191,7 @@ Click the **Inbox (`📥`)** button in the top-right of **Controls**, then open 
 
 Open **Preferences and Settings** to configure unattended or semi-automated station responses:
 
-* **Enable Auto-Replies (AUTO):** When enabled, JS8 Digital Suite automatically responds to directed commands addressed to your callsign—or any joined `@GROUP` callsign—on your configured **Audio Offset**:
+* **Enable Auto-Replies (AUTO):** Only slotted modes - disabled for JS8-80/160 as traditional clients like JS8Call can't decode these modes. When enabled, JS8 Digital Suite automatically responds to directed commands addressed to your callsign—or any joined `@GROUP` callsign—on your configured **Audio Offset**:
   * `[YOURCALL] SNR?` (or `[@GROUP] SNR?`) → Replies with the sender's signal report (`SNR +XX`).
   * `[YOURCALL] GRID?` (or `[@GROUP] GRID?`) → Replies with your configured Maidenhead grid square.
   * `[YOURCALL] INFO?` (or `[@GROUP] INFO?`) → Replies with your custom **INFO? Response Msg**.
@@ -176,19 +200,22 @@ Open **Preferences and Settings** to configure unattended or semi-automated stat
   * `[YOURCALL] QUERY CALL [CALL]?` (or `[@GROUP] QUERY CALL [CALL]?`) → Replies with `YES [CALL] [SNR] [AGE]` if heard, or `NO` (for direct personal queries) if not heard.
   * `[YOURCALL] AGN?` → Re-transmits your most recent outgoing message to that station from **Directed Messages**.
   * `[YOURCALL] MSG [TEXT]` / `MSG TO:[CALL] [TEXT]` → Stores the message in your local Message Inbox and replies with `ACK`.
+    * **JS8-80 / JS8-160 `MSG` & `MSG TO:` (Silent Inbox Storage):** Incoming `[YOURCALL] MSG [TEXT]` and `[YOURCALL] MSG TO:[CALL] [TEXT]` messages—whether sent as a single burst or via **ARQ**—are stored directly in the local Message Inbox preserving mixed case without transmitting a separate slotted `ACK`. Enable **ARQ** on the sending station whenever guaranteed delivery is needed.
   * `[@GROUP] MSG [TEXT]` → Displays in **Directed Messages** and stores the message in your local Message Inbox (`To: @GROUP`) without transmitting an `ACK` so multiple group members do not collide on air.
   * `[YOURCALL] QUERY MSGS` / `QUERY MSG [ID]` → Advertises (`YES MSG ID #`) and delivers stored messages addressed to the requesting station, marking them read upon `ACK`.
   * `[YOURCALL]>[NEXTHOP] [TEXT]` → Automatically forwards multi-hop relay frames along the specified individual callsign path and routes returning `ACK` confirmations back to the originator.
 * **`@ALLCALL` Broadcasts:** Incoming `@ALLCALL` messages are logged in **Directed Messages** for monitoring, but JS8 Digital Suite never transmits an automated reply to an `@ALLCALL` broadcast.
 * **Push Retrieve Notices & Alerts:** When **Auto-Replies** is enabled, JS8 Digital Suite periodically notifies recently heard stations (`[CALL] RETRIEVE MSG [ID]`) if you are holding unread mail for them. When another station sends you a `RETRIEVE MSG` notice, an alert banner pops up with the exact `QUERY MSG` command needed to retrieve it. If JS8 Digital Suite has sent a stored message notification to a station and the message is not retrieved, it will re-notify at most once every 8 hours if that station is seen on the band again.
-* **Enable Heartbeat ACK:** Automatically responds to incoming `@HB` broadcasts with a signal report (`HEARTBEAT SNR +XX`) on a clear `500–950 Hz` sub-band offset. JS8 Digital Suite will not reply with a HB ACK to the same station more than once every 55 minutes, and Heartbeat ACKs are automatically disabled in **JS8 40** and **JS8 60** modes.
+* **Enable Heartbeat ACK:** Automatically responds to incoming `@HB` broadcasts with a signal report (`HEARTBEAT SNR +XX`) on a clear `500–950 Hz` sub-band offset. JS8 Digital Suite will not reply with a HB ACK to the same station more than once every 55 minutes, and Heartbeat ACKs are automatically disabled in **JS8-80** and **JS8-160** modes.
 * **Hold PTT between frames of multi-frame messages:** Keeps the transmitter keyed continuously across frame boundaries during multi-frame transmissions instead of unkeying between frames. This only applies to TCI-connected radios with CAT control.
 
 ---
 
+Return to [JS8 Digital Suite User Guide](index.html)
+
 ## Support and Links
 
-* **User Guide: this document (v1.0.0)**
+* **User Guide: this document (v1.2.0)**
 * **Support:** via the issues list at [JS8 Digital Suite](https://github.com/Chris-AC9KH/JS8DigitalSuite/issues)
 * [**Privacy Policy**](PRIVACY.html)
 
