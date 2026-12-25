@@ -153,8 +153,20 @@ The main log workspace is divided into three purpose-built panes:
 ### Click-to-Target & Command Helper
 1. **Lock a Target Station:** Single-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to select that station. A blue `To: CALLSIGN ×` pill appears in the composition bar and stays locked across multi-turn exchanges until you click **`×`**, click the entry again, or select a different station.
 2. **Stage Callsign Lookup:** Double-click any incoming entry in the logs to populate the **Callsign Lookup** card in the lower-left console (then click the magnifying glass or press **Return** to query QRZ/HamQTH).
-3. **Right-Click Command Helper:** Right-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to stage the callsign in lookup or open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending. NOTE: directed commands are not supported by JS8-80/160 as they are not timed or framed modes.
+3. **Right-Click Command Helper:** Right-click any incoming entry in **Band Activity**, **Heard Calls**, or **Directed Messages** to stage the callsign in lookup or open a categorized menu of JS8 directed commands (`SNR?`, `GRID?`, `INFO?`, `STATUS?`, `HEARING?`, `AGN?`, `MSG`, `MSG TO:`, `>`, `QUERY CALL`, `QUERY MSGS`, `QUERY MSG`, plus quick `SNR` and `GRID` reports). Selecting a command locks the target callsign and populates the text entry box so you can review or append text before sending. Completed incoming traffic forms in **Directed Messages** also display **Relay Traffic Form…** at the top of this menu. *(Note: automated slotted directed queries are not used in JS8-80/160, but `MSG` and `MSG TO:` store silently into the Message Inbox in both plain and **ARQ** JS8-80/160 transfers.)*
 4. **Multi-Line Composition:** Type your message in the bottom bar and click **TX Send** (or press **Return**). The entry box expands vertically up to 5 lines as you type longer messages, and your station callsign prefix (`YOURCALL: `) is prepended automatically.
+
+---
+
+## EMCOMM Traffic Forms (ICS-213 & ARRL Radiogram)
+
+JS8 Digital Suite supports sending, receiving, printing, Preview viewing, and multi-hop relaying of fillable **ICS-213 General Message** and **ARRL Radiogram** PDF forms over **JS8-80** and **JS8-160** (with optional **ARQ** for verified block-by-block delivery).
+
+* **Compose a New Form:** Choose **File → New Traffic Form** from the macOS menu bar and pick **ICS-213 General Message** (`⌘⇧2`) or **ARRL Radiogram** (`⌘⇧R`).
+* **Edit & Navigate Fields:** Click any form box to edit it directly inside the sheet, and press **Tab** or **Shift+Tab** to cycle top-to-bottom and left-to-right across editable fields. Edits save automatically to the active form draft across sheet closes until you click **Clear Form**.
+* **Send, Print & Preview:** Switch **TX Mode Speed** to **JS8-80** or **JS8-160** (enable **ARQ** if verified delivery is needed), enter the destination callsign or `@GROUP` in **To:**, complete the boxes (leaving **Check** blank on an ARRL Radiogram fills in the word count automatically on send), and click **Send via JS8**. Dedicated **Open in Preview** and **Print** buttons sit in the sheet toolbar for direct macOS Preview export and printing.
+* **Incoming Forms in Preview:** Completed incoming `//ICS213:` and `//RGM:` messages open directly in macOS **Preview** using unique temporary filenames so consecutive messages never overwrite an open window. On incoming ARRL Radiograms, the receiving-station fields remain fillable and pre-fill your callsign in **AMATEUR STATION** when blank.
+* **Multi-Hop Relay & Persistence:** Right-click any completed incoming form in **Directed Messages** and choose **Relay Traffic Form…**. The form reopens in the sheet with all original fields intact, **To:** cleared for the next hop, and quick access to **Open in Preview** and **Print**. Because raw wire payloads are stored in the per-band SQLite log, received forms remain available to reopen or relay even after quitting and relaunching the app.
 
 ---
 
@@ -180,6 +192,7 @@ Open **Preferences and Settings** to configure unattended or semi-automated stat
   * `[YOURCALL] QUERY CALL [CALL]?` (or `[@GROUP] QUERY CALL [CALL]?`) → Replies with `YES [CALL] [SNR] [AGE]` if heard, or `NO` (for direct personal queries) if not heard.
   * `[YOURCALL] AGN?` → Re-transmits your most recent outgoing message to that station from **Directed Messages**.
   * `[YOURCALL] MSG [TEXT]` / `MSG TO:[CALL] [TEXT]` → Stores the message in your local Message Inbox and replies with `ACK`.
+    * **JS8-80 / JS8-160 `MSG` & `MSG TO:` (Silent Inbox Storage):** Incoming `[YOURCALL] MSG [TEXT]` and `[YOURCALL] MSG TO:[CALL] [TEXT]` messages—whether sent as a single burst or via **ARQ**—are stored directly in the local Message Inbox preserving mixed case without transmitting a separate slotted `ACK`. Enable **ARQ** on the sending station whenever guaranteed delivery is needed.
   * `[@GROUP] MSG [TEXT]` → Displays in **Directed Messages** and stores the message in your local Message Inbox (`To: @GROUP`) without transmitting an `ACK` so multiple group members do not collide on air.
   * `[YOURCALL] QUERY MSGS` / `QUERY MSG [ID]` → Advertises (`YES MSG ID #`) and delivers stored messages addressed to the requesting station, marking them read upon `ACK`.
   * `[YOURCALL]>[NEXTHOP] [TEXT]` → Automatically forwards multi-hop relay frames along the specified individual callsign path and routes returning `ACK` confirmations back to the originator.
